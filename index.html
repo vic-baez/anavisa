@@ -360,7 +360,7 @@ $('hv').addEventListener('click',()=>{if(i){i--;mostra()}});
 $('hist').addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&i<H.length-1){i++;mostra()}if(e.key==='ArrowLeft'&&i){i--;mostra()}});
 m.addEventListener('change',vb);vb();mostra();
 }
-// Avisos: a cada passo, a linha pontilhada viaja ate o destino.
+// Avisos: quando a linha pontilhada surge, ela viaja ate o destino; se ja estava na tela, fica como esta.
 {
 const NS='http://www.w3.org/2000/svg',calmo=matchMedia('(prefers-reduced-motion:reduce)'),el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
 const fios=[...document.querySelectorAll('.sinal,.elo')].map((p,k)=>{
@@ -370,9 +370,9 @@ const fios=[...document.querySelectorAll('.sinal,.elo')].map((p,k)=>{
   let vez=0;poe(1);
   return{p,vai(espera){const v=++vez;if(calmo.matches)return poe(1);poe(0);let t0;requestAnimationFrame(function q(t){if(v!==vez)return;t0??=t;const x=Math.min(1,Math.max(0,(t-t0-espera)/1200));poe(x<.5?2*x*x:1-(2-2*x)**2/2);if(x<1)requestAnimationFrame(q)})}};
 });
-const cena=document.getElementById('cena'),chave=()=>cena.dataset.sc+cena.dataset.st,fim=document.querySelector('.ce[data-i="7"]');
-let antes=chave(),on=false;
-new MutationObserver(()=>{if(chave()===antes)return;antes=chave();fios.forEach(f=>{if(cena.contains(f.p)&&getComputedStyle(f.p).visibility==='visible')f.vai(150)})}).observe(cena,{attributes:true,attributeFilter:['data-sc','data-st']});
+const cena=document.getElementById('cena'),visto=f=>getComputedStyle(f.p).visibility==='visible',daCena=fios.filter(f=>cena.contains(f.p)),fim=document.querySelector('.ce[data-i="7"]');
+let on=false;daCena.forEach(f=>f.on=visto(f));
+new MutationObserver(()=>{daCena.forEach(f=>{const v=visto(f);if(v&&!f.on)f.vai(150);f.on=v})}).observe(cena,{attributes:true,attributeFilter:['data-sc','data-st']});
 new MutationObserver(()=>{const o=fim.classList.contains('on');if(o&&!on)fios.forEach(f=>{if(fim.contains(f.p))f.vai(700)});on=o}).observe(fim,{attributes:true,attributeFilter:['class']});
 }
 </script>
