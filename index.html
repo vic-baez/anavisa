@@ -141,6 +141,8 @@ footer{background:var(--ink);color:#fff;padding-block:28px;font-size:1rem}footer
 #hn[hidden],#hx[hidden],#hb[hidden]{display:none}#hn dl{margin:20px 0 14px;display:grid;gap:12px}#hn dl div{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:16px;align-items:center}#hn dt{font-size:2.75rem;line-height:1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}#hn dt{color:#f5bfd4}#hn dd{margin:0;font-size:1.125rem;line-height:1.35}#hn a{color:inherit;font-weight:700}
 @media(max-width:600px){#hn dl{margin-top:14px;gap:10px}#hn dl div{grid-template-columns:6rem minmax(0,1fr);gap:12px}#hn dt{font-size:2rem}#hn dd{font-size:1rem}}@media(max-width:420px){.maior #hn dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:350px){#hn dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.antes main,.antes main~*:not(script,.abre){display:none!important}.antes body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}.antes .hist{flex:1 0 auto}#pratica h2:focus{outline:0}
+@media(max-width:1060px){.antes .hist{display:flex;flex-direction:column}.antes #mundo{margin-top:auto;flex:none}}
 #hv[disabled],#hs[hidden]{display:none}
 .asa{transform-origin:14px -2px;animation:bate .5s ease-in-out infinite alternate}.v2 .asa{animation-duration:.42s}@keyframes bate{to{transform:scaleY(-.45)}}
 .voa{animation:voa 7s ease-in-out infinite alternate}.v2{animation-duration:9s}@keyframes voa{from{transform:translate(-50px,24px)}to{transform:translate(120px,-26px)}}
@@ -369,7 +371,10 @@ const cenas=[...document.querySelectorAll('.ce')],mostra=()=>{
   const [c,t,x,b]=H[i];$('hist').dataset.c=c;$('ht').textContent=t;$('hx').textContent=x;$('hp').textContent=b;$('hv').disabled=!i;$('hs').hidden=i>1;$('hn').hidden=i>0;$('hx').hidden=!i;$('hb').hidden=!i;vb();
   cenas.forEach((e,k)=>e.classList.toggle('on',k===q()));[...$('hb').children].forEach((e,k)=>e.classList.toggle('foi',k<=q()));
 };
-$('hp').addEventListener('click',()=>{if(i<H.length-1){i++;mostra()}else $('pratica').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('hp').addEventListener('click',()=>{if(i<H.length-1){i++;mostra();if($('hist').getBoundingClientRect().top<0)$('hist').scrollIntoView()}else abre()});
+// A pratica so aparece por um dos botoes: rolando a pagina ninguem chega nela antes da hora.
+const abre=()=>{document.documentElement.classList.remove('antes');const h=$('pratica').querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});$('pratica').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('hs').addEventListener('click',e=>{e.preventDefault();abre()});
 $('hv').addEventListener('click',()=>{if(i){i--;mostra()}});
 $('hist').addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&i<H.length-1){i++;mostra()}if(e.key==='ArrowLeft'&&i){i--;mostra()}});
 m.addEventListener('change',vb);vb();mostra();
@@ -389,6 +394,7 @@ let on=false;daCena.forEach(f=>f.on=visto(f));
 new MutationObserver(()=>{daCena.forEach(f=>{const v=visto(f);if(v&&!f.on)f.vai(150);f.on=v})}).observe(cena,{attributes:true,attributeFilter:['data-sc','data-st']});
 new MutationObserver(()=>{const o=fim.classList.contains('on');if(o&&!on)fios.forEach(f=>{if(fim.contains(f.p))f.vai(700)});on=o}).observe(fim,{attributes:true,attributeFilter:['class']});
 }
+document.documentElement.classList.add('antes');
 </script>
 <script>
 // Abertura: a mulher no meio, cinco pessoas chegam em volta e viram a flor. Uma vez por visita; ?entrada na URL sempre mostra.
