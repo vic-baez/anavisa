@@ -2,14 +2,22 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Rede Perto protótipo</title>
+<title>Rede Perto</title>
 <meta name="claude:search" content="Protótipo clicável de um aplicativo de proteção. Uma cena ilustrada, com prédio, portaria, ipê rosa e viatura, conta a história passo a passo, e abaixo três telas ligadas mostram o celular da mulher, o celular da portaria e a central. A pessoa escolhe a situação e avança por um botão ou usa as telas. Todos os dados são fictícios.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 %3E%3Crect width=%2264%22 height=%2264%22 rx=%2215%22 fill=%22%23f5bfd4%22/%3E%3Cg transform=%22translate%284.5 4.5%29 scale%28.86%29%22%3E%3Cpath class=%22pt%22 d=%22M32 26.5C22.5 24 17.5 13.5 23 7.2 26 3.8 30.4 4.6 32 8 33.6 4.6 38 3.8 41 7.2 46.5 13.5 41.5 24 32 26.5z%22 fill=%22%23c4246f%22 transform=%22rotate%280 32 32%29%22/%3E%3Cpath class=%22pt%22 d=%22M32 26.5C22.5 24 17.5 13.5 23 7.2 26 3.8 30.4 4.6 32 8 33.6 4.6 38 3.8 41 7.2 46.5 13.5 41.5 24 32 26.5z%22 fill=%22%23c4246f%22 transform=%22rotate%2872 32 32%29%22/%3E%3Cpath class=%22pt%22 d=%22M32 26.5C22.5 24 17.5 13.5 23 7.2 26 3.8 30.4 4.6 32 8 33.6 4.6 38 3.8 41 7.2 46.5 13.5 41.5 24 32 26.5z%22 fill=%22%23c4246f%22 transform=%22rotate%28144 32 32%29%22/%3E%3Cpath class=%22pt%22 d=%22M32 26.5C22.5 24 17.5 13.5 23 7.2 26 3.8 30.4 4.6 32 8 33.6 4.6 38 3.8 41 7.2 46.5 13.5 41.5 24 32 26.5z%22 fill=%22%23c4246f%22 transform=%22rotate%28216 32 32%29%22/%3E%3Cpath class=%22pt%22 d=%22M32 26.5C22.5 24 17.5 13.5 23 7.2 26 3.8 30.4 4.6 32 8 33.6 4.6 38 3.8 41 7.2 46.5 13.5 41.5 24 32 26.5z%22 fill=%22%23c4246f%22 transform=%22rotate%28288 32 32%29%22/%3E%3Ccircle class=%22mi%22 cx=%2232%22 cy=%2232%22 r=%225.2%22 fill=%22%2334103a%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="theme-color" content="#f5bfd4">
+<meta property="og:title" content="Rede Perto">
+<meta property="og:description" content="Quem está perto avisa. Demonstração com dados fictícios.">
+<meta property="og:image" content="https://vic-baez.github.io/rede-perto/capa.jpg">
+<meta property="og:url" content="https://vic-baez.github.io/rede-perto/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="description" content="Protótipo de um aplicativo que avisa a mulher e a central quando o agressor se aproxima. Dados fictícios.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap">
 <style>
-:root{color-scheme:light;--ceu:#f5bfd4;--longe:#e79fbe;--ipe:#c4246f;--ink:#34103a;--branco:#fff;--agua:#0b6b6b;--red:#c9200f;--gelo:#f7eef4}
+:root{color-scheme:light;--ceu:#f5bfd4;--longe:#e79fbe;--ipe:#c4246f;--ink:#34103a;--branco:#fff;--agua:#0b6b6b;--red:#c9200f;--gelo:#f7eef4;--luz:#ffe3a6}
 *{box-sizing:border-box;min-width:0}
 html{font-size:16px}html.maior{font-size:20px}
 body{margin:0;background:var(--branco);color:var(--ink);font:1.0625rem/1.5 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
@@ -20,7 +28,12 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--agua);outline-o
 .demo{background:var(--ink);color:#fff;text-align:center;padding:9px 16px;font-size:1rem}.demo a{color:#fff;font-weight:800}
 .palco{background:var(--ceu);overflow:hidden;position:relative}
 .topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding-block:18px 0;position:relative;z-index:2}
-.topo b{font-size:1.25rem;font-weight:800}
+.marca{display:flex;align-items:center;gap:.4rem}.marca svg{width:42px;height:42px}.marca b{font-size:1.45rem;font-weight:800;letter-spacing:-.025em;line-height:1}
+.abre{position:fixed;inset:0;z-index:50;background:var(--ceu);display:grid;place-content:center;justify-items:center;gap:26px;cursor:pointer}
+.abre svg{width:min(46vmin,300px);height:min(46vmin,300px);overflow:visible}
+.abre .pal{display:grid;text-align:center;font-weight:800;color:var(--ink);line-height:1}.abre .pal>*{grid-area:1/1;opacity:0;align-self:center}
+.abre .pal span{font-size:clamp(1.5rem,5vmin,2.2rem);color:var(--ipe)}.abre .pal strong{font-size:clamp(2.8rem,11vmin,5.2rem);letter-spacing:-.03em;font-weight:800}
+.abre button{position:absolute;right:20px;bottom:20px;background:#fff}
 .sit{display:flex;flex-wrap:wrap;gap:4px;background:#fff;border-radius:18px;padding:5px}
 .sit button{padding-inline:.9rem}
 .sit button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -79,7 +92,7 @@ h2{font-size:clamp(1.75rem,3vw,2.375rem);line-height:1.08;font-weight:800;letter
 .clima small{color:#fff}.ceu{width:100%;height:150px}
 .clima .t{font-size:5rem;font-weight:800;line-height:.9}
 .clima .dias{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:.95rem}
-.clima .aviso{background:#ffe08a;color:var(--ink);text-align:left}
+.clima .aviso{background:var(--luz);color:var(--ink);text-align:left}
 .pin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
 .pin button{background:var(--gelo);font-size:1.3rem;min-height:58px;padding:4px}#kv,#kx{font-size:1rem}
 .pontos{font-size:2rem;letter-spacing:8px;text-align:center;height:44px}
@@ -94,7 +107,7 @@ input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:var(--agua)}
 .coa{background:#fff;color:#8f1408;font-weight:800;border-radius:10px;padding:12px}
 .caso{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid #fff3;padding:9px 0}
 .caso:first-of-type{margin-top:8px}.caso i{width:16px;height:16px;border-radius:9px}
-.sug{background:#ffe3a6;color:var(--ink);border-radius:12px;padding:14px;font-weight:700}
+.sug{background:var(--luz);color:var(--ink);border-radius:12px;padding:14px;font-weight:700}
 .log{list-style:none;padding:0;font-size:1rem;display:grid;gap:5px;margin-top:6px}.log b{display:inline-block;width:3.6em}
 .ese{background:var(--ceu);padding-block:56px 60px}
 .ese dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 48px;margin:30px 0 0}
@@ -102,14 +115,14 @@ input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:var(--agua)}
 .ese dd button{display:block;margin-top:10px;background:#fff}
 footer{background:var(--ink);color:#fff;padding-block:28px;font-size:1rem}footer p{max-width:78ch}footer p+p{margin-top:8px}
 @media(max-width:1060px){.tabs{display:flex}.telas{grid-template-columns:minmax(0,1fr);scroll-margin-top:80px}.telas>section{display:none}.telas>section.on{display:block}.fone{max-width:350px;margin:auto}.telas h3.nome{display:none}.painel{min-height:0}}
-@media(max-width:760px){.cenario{grid-template-columns:minmax(0,1fr)}.fala{padding:26px 0 0}.fala .txt{min-height:11.5rem}.fala p{font-size:1.0625rem;margin-top:10px}#cena{margin-top:-6px}.topo{padding-top:8px;gap:4px}.sit{order:3;width:100%;flex-wrap:nowrap;font-size:.9rem}.sit button{flex:auto}.fala{padding-top:18px!important}h1{font-size:2rem}.etapas{flex-wrap:nowrap;gap:6px;margin-bottom:12px}.etapas li{flex:1;font-size:0;padding:0}#cena text{font-size:27px}[data-st$="1"] #carro{transform:translateX(-60px)}.ese dl{grid-template-columns:minmax(0,1fr)}.painel{padding:16px}.sit button{padding-inline:.4rem}}
+@media(max-width:760px){.cenario{grid-template-columns:minmax(0,1fr)}.fala{padding:26px 0 0}.fala .txt{min-height:11.5rem}.fala p{font-size:1.0625rem;margin-top:10px}#cena{margin-top:-6px}.topo{padding-top:8px;gap:4px}.sit{order:3;width:100%;flex-wrap:nowrap;font-size:.9rem}.sit button{flex:auto}.fala{padding-top:18px!important}h1{font-size:2rem}.etapas{flex-wrap:nowrap;gap:6px;margin-bottom:12px}.etapas li{flex:1;font-size:0;padding:0}#cena text{font-size:27px}[data-st$="1"] #carro{transform:translateX(-60px)}.ese dl{grid-template-columns:minmax(0,1fr)}.painel{padding:16px}.sit button{padding-inline:.4rem}.marca svg{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <p class="demo">Demonstração com dados fictícios. Não aciona a polícia. Em emergência, ligue <a href="tel:190">190</a>.</p>
 <header class="palco"><div class="larg">
-<div class="topo"><b>Rede Perto</b><div class="sit" id="sit" role="group" aria-label="Escolha a situação"></div><button id="mai" class="lim" data-a="maior" aria-pressed="false">Texto maior</button></div>
+<div class="topo"><span class="marca"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" id="flor" aria-hidden="true"><path class="pt" d="M32 26.5C22.5 24 17.5 13.5 23 7.2 26 3.8 30.4 4.6 32 8 33.6 4.6 38 3.8 41 7.2 46.5 13.5 41.5 24 32 26.5z" fill="#c4246f" transform="rotate(0 32 32)"/><path class="pt" d="M32 26.5C22.5 24 17.5 13.5 23 7.2 26 3.8 30.4 4.6 32 8 33.6 4.6 38 3.8 41 7.2 46.5 13.5 41.5 24 32 26.5z" fill="#c4246f" transform="rotate(72 32 32)"/><path class="pt" d="M32 26.5C22.5 24 17.5 13.5 23 7.2 26 3.8 30.4 4.6 32 8 33.6 4.6 38 3.8 41 7.2 46.5 13.5 41.5 24 32 26.5z" fill="#c4246f" transform="rotate(144 32 32)"/><path class="pt" d="M32 26.5C22.5 24 17.5 13.5 23 7.2 26 3.8 30.4 4.6 32 8 33.6 4.6 38 3.8 41 7.2 46.5 13.5 41.5 24 32 26.5z" fill="#c4246f" transform="rotate(216 32 32)"/><path class="pt" d="M32 26.5C22.5 24 17.5 13.5 23 7.2 26 3.8 30.4 4.6 32 8 33.6 4.6 38 3.8 41 7.2 46.5 13.5 41.5 24 32 26.5z" fill="#c4246f" transform="rotate(288 32 32)"/><circle class="mi" cx="32" cy="32" r="5.2" fill="#34103a"/></svg><b>Rede Perto</b></span><div class="sit" id="sit" role="group" aria-label="Escolha a situação"></div><button id="mai" class="lim" data-a="maior" aria-pressed="false">Texto maior</button></div>
 <div class="cenario"><div class="fala"><div class="txt" aria-live="polite"><h1 id="man"></h1><p id="exp"></p></div><ol class="etapas" id="etapas" aria-label="Passos"></ol><div class="acoes"><button id="prox" data-a="termoJa"></button><button id="rei" class="lim" data-a="reinicia">Recomeçar</button></div></div>
 <svg id="cena" viewBox="0 0 800 500" role="img" aria-label="Cena ilustrada: o prédio da Ana, a portaria, a central e o agressor. Muda a cada passo.">
 <circle cx="250" cy="150" r="78" fill="#fff0e2"/>
@@ -146,7 +159,7 @@ footer{background:var(--ink);color:#fff;padding-block:28px;font-size:1rem}footer
 <div><dt>O GPS ou a bateria falham</dt><dd>Pode acontecer. Por isso o aplicativo soma pessoas de confiança e central, e não substitui o trabalho da polícia.</dd></div>
 </dl></div></section>
 </main>
-<footer><div class="larg"><p>Demonstração com pessoas e casos fictícios. Nada aqui aciona a polícia. Em emergência real, ligue 190.</p><p>Para testar: a senha do aplicativo é 1234 e a senha de coação é 9999.</p></div></footer>
+<footer><div class="larg"><p>Demonstração com pessoas e casos fictícios. Nada aqui aciona a polícia. Em emergência real, ligue 190.</p><p><button id="abrir" class="lim" style="padding-left:0">Ver a abertura de novo</button></p><p>Para testar: a senha do aplicativo é 1234 e a senha de coação é 9999.</p></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),KEY='redeperto1';
@@ -278,6 +291,43 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 document.addEventListener('change',e=>{if(e.target.id==='li')marcado=e.target.checked});
 addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{const t=s.tab;s={...JSON.parse(e.newValue),tab:t};pinta()}catch(x){}}});
 pinta();
+}
+</script>
+<script>
+// Abertura: a mulher no meio, cinco pessoas chegam em volta e viram a flor. Uma vez por visita; ?entrada na URL sempre mostra.
+{
+const K='redeperto-abertura',calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const abrir=()=>{
+  if(document.querySelector('.abre'))return;
+  const alvo=document.getElementById('flor'),d=document.createElement('div');
+  d.className='abre';
+  d.innerHTML=alvo.outerHTML.replace('id="flor"','')+'<div class="pal" aria-hidden="true"><span>a vizinha</span><span>a portaria</span><span>a escola</span><span>a família</span><span>a central</span><strong>Rede Perto</strong></div><button type="button">Pular</button>';
+  document.body.append(d);document.documentElement.style.overflow='hidden';scrollTo(0,0);
+  const f=d.querySelector('svg'),P=[...f.querySelectorAll('.pt')],W=[...d.querySelectorAll('.pal span')],N=d.querySelector('strong'),op={fill:'both',easing:'cubic-bezier(.2,.8,.2,1)'};
+  let fim=false;
+  const sai=()=>{
+    if(fim)return;fim=true;
+    const a=f.getBoundingClientRect(),b=alvo.getBoundingClientRect();
+    d.querySelector('.pal').animate({opacity:[1,0]},{duration:220,fill:'both'});d.querySelector('button').remove();
+    alvo.style.visibility='hidden';
+    f.animate({transform:['none',`translate(${b.x+b.width/2-a.x-a.width/2}px,${b.y+b.height/2-a.y-a.height/2}px) scale(${b.width/a.width})`]},{duration:650,fill:'both',easing:'cubic-bezier(.6,0,.2,1)'});
+    d.animate({backgroundColor:['#f5bfd4','#f5bfd400']},{duration:420,delay:260,fill:'both'});
+    setTimeout(()=>{alvo.style.visibility='';d.remove();document.documentElement.style.overflow=''},700);
+  };
+  f.querySelector('.mi').animate({r:['0px','5.2px']},{duration:450,...op});
+  P.forEach((p,i)=>{
+    const g=i*72,t=550+i*400;
+    p.animate([{opacity:0,transform:`rotate(${g}deg) translateY(-26px) scale(.5)`},{opacity:1,transform:`rotate(${g}deg)`}],{duration:520,delay:t,...op});
+    p.style.transformOrigin='32px 32px';
+    W[i].animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none',offset:.25},{opacity:1,offset:.8},{opacity:0}],{duration:420,delay:t,fill:'both'});
+  });
+  N.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:500,delay:2650,...op});
+  const tm=setTimeout(sai,3950),pula=()=>{clearTimeout(tm);sai()};
+  d.addEventListener('click',pula);addEventListener('keydown',pula,{once:true});
+};
+let vista=false;try{vista=sessionStorage.getItem(K);sessionStorage.setItem(K,'1')}catch(e){}
+if(/[?&]entrada/.test(location.search)||(!vista&&!calmo))abrir();
+document.getElementById('abrir').addEventListener('click',abrir);
 }
 </script>
 </body>
