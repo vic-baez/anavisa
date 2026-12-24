@@ -145,7 +145,7 @@ footer{background:var(--ink);color:#fff;padding-block:28px;font-size:1rem}footer
 .barra{transform-origin:1062px 0}.on .barra{animation:enche 2.2s .5s ease-in-out both}@keyframes enche{from{transform:scaleX(0)}}
 .on .pop{animation:pop .5s calc(.5s + var(--k)*.45s) both}@keyframes pop{from{opacity:0;transform:translateY(24px)}}
 .on .fala2{animation:pop .5s .5s both}.on .nasce{animation:nasce 2s ease-out both}@keyframes nasce{from{transform:translateY(200px)}}
-.elo{fill:none;stroke:#0b6b6b;stroke-width:7;stroke-linecap:round;stroke-dasharray:2 15;animation:anda 1.2s linear infinite}
+.elo{fill:none;stroke:#0b6b6b;stroke-width:7;stroke-linecap:round;stroke-dasharray:2 15}.sinal{animation:none}
 .hist :is(.ce:not(.on),.ce:not(.on) *){animation-play-state:paused}
 @media(max-width:600px){.hist .v2{display:none}}@media(max-width:420px){.maior .nar h1{font-size:1.8rem}.maior .hist .topo{flex-wrap:wrap}}.pra{scroll-margin-top:0}.pra .topo{padding-top:44px}.pra .fala{padding-top:26px}.pra .man{font-size:clamp(2.25rem,4.6vw,3.5rem);line-height:1.03;max-width:none;letter-spacing:-.02em;text-wrap:balance}
 .rod{display:block;width:100%;height:auto;margin-bottom:-1px}.ese{padding-bottom:0}.ese .rod{margin-top:20px}
@@ -364,7 +364,7 @@ m.addEventListener('change',vb);vb();mostra();
 {
 const NS='http://www.w3.org/2000/svg',calmo=matchMedia('(prefers-reduced-motion:reduce)'),el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
 const fios=[...document.querySelectorAll('.sinal,.elo')].map((p,k)=>{
-  const L=p.getTotalLength(),mk=el('mask',{id:'fio'+k,maskUnits:'userSpaceOnUse',x:-200,y:-200,width:2400,height:1400}),b=el('path',{d:p.getAttribute('d'),fill:'none',stroke:'#fff','stroke-width':20,'stroke-dasharray':L+' '+(L+40)});
+  const L=p.getTotalLength(),mk=el('mask',{id:'fio'+k,maskUnits:'userSpaceOnUse',x:-200,y:-200,width:2400,height:1400}),b=el('path',{d:p.getAttribute('d'),fill:'none',stroke:'#fff','stroke-width':20,'stroke-linecap':'square','stroke-dasharray':L+' '+(L+40)});
   mk.append(b);p.before(mk);p.setAttribute('mask',`url(#fio${k})`);
   const poe=f=>b.setAttribute('stroke-dashoffset',f<=0?L+20:L*(1-f));
   let vez=0;poe(1);
