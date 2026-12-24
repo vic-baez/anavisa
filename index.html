@@ -126,14 +126,14 @@ footer{background:var(--ink);color:#fff;padding-block:28px;font-size:1rem}footer
 @media(max-width:420px){.maior .caso{grid-template-columns:16px minmax(0,1fr)}.maior .caso>:last-child{grid-column:2}.maior .linha{flex-wrap:wrap}.maior .sit{font-size:.75rem}.maior .sit button{padding-inline:.2rem}.maior .tabs button{font-size:.8rem;padding-inline:.2rem}.maior .marca b{font-size:1.2rem}.maior .caso,.maior .linha{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.hist{position:relative;overflow:hidden;background:var(--ceu);transition:background-color .7s;min-height:min(790px,calc(100svh - 44px));display:flex;flex-direction:column}
+.hist{position:relative;overflow:hidden;background:var(--ceu);transition:background-color .2s,color .2s;min-height:min(790px,calc(100svh - 44px));display:flex;flex-direction:column}
 .hist[data-c=noite]{background:var(--ink);color:#fff}.hist[data-c=sala]{background:var(--gelo)}
 #mundo{position:absolute;inset:0;width:100%;height:100%}
 .ce{opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}.ce.on{opacity:1;visibility:visible}
 #mundo text{font-family:"Anavisa Zero","Atkinson Hyperlegible Next",Verdana,sans-serif;font-weight:700;text-anchor:middle;fill:var(--ink)}
 #mundo .pl{font-size:30px;fill:#fff}#mundo .g1{font-size:34px;font-weight:800}#mundo .e{text-anchor:start}#mundo .g2{font-size:20px}#mundo .g3{font-size:92px;font-weight:800}#mundo .g4{font-size:26px}#mundo .g5{font-size:28px;text-anchor:start}#mundo .w{fill:#fff}
 .hist .larg{position:relative;z-index:2}.hist .topo b{color:inherit}.hist[data-c=noite] .topo .pt{fill:#f5bfd4}.hist[data-c=noite] .topo .mi{fill:#fff}
-.hist .topo svg path,.hist .topo svg circle{transition:fill .7s}
+.hist .topo svg path,.hist .topo svg circle{transition:fill .2s}
 .nar{padding-top:clamp(28px,7vh,72px);max-width:600px}.nar .txt{min-height:15.5rem;padding-bottom:18px}.nar p{font-size:1.25rem;margin-top:16px;max-width:36ch}
 .nar h1{font-size:clamp(2.5rem,5vw,4rem)}
 .bola{display:flex;gap:6px;margin:0 0 18px;padding:0;list-style:none;max-width:420px}.bola li{flex:1;height:5px;border-radius:3px;background:currentColor;opacity:.22;transition:opacity .4s}.bola .foi{opacity:1}
@@ -164,6 +164,32 @@ footer{background:var(--ink);color:#fff;padding-block:28px;font-size:1rem}footer
 @media(max-height:720px) and (min-width:1061px){.nar{padding-top:18px}.nar .txt{min-height:13.5rem}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 @media(max-width:1060px){.lua{transform:translate(0,115px)}}.marca i,.abre i{font-style:normal;color:var(--ipe)}.hist[data-c=noite] .marca i{color:#f5bfd4}
+.cur{display:none}.log li{display:grid;grid-template-columns:3.6em minmax(0,1fr)}button,a{-webkit-tap-highlight-color:transparent}
+@media(max-width:600px) and (orientation:portrait){
+.demo{font-size:.8125rem;line-height:1.35;padding:6px 14px}.topo{padding-top:4px}
+.hist{min-height:calc(100svh - 47px)}.hist .larg,.hist .nar{display:contents}
+.hist .topo{padding:4px 20px 0;order:0}.nar .txt{order:1;min-height:12rem;padding:10px 20px 6px;position:relative;z-index:2}.nar h1{font-size:1.875rem}.nar p{font-size:1.0625rem;line-height:1.45;margin-top:8px}
+.hist #mundo,.antes .hist #mundo{order:2;flex:1 1 200px;min-height:200px;height:auto;margin:0;clip-path:inset(-60px 0 0 0)}
+.hist .bola{order:3;margin:14px 20px 0;max-width:none;position:relative;z-index:2}.hist .acoes{order:4;padding:12px 20px 14px;position:relative;z-index:2}
+.hist:has(#hb[hidden]) #mundo{flex-basis:90px;min-height:90px}.hist:has(#hb[hidden]) .txt{min-height:0}#hn dl{margin:12px 0 10px}#hn dd{font-size:.9375rem;line-height:1.3}#hn small{font-size:.8125rem;line-height:1.4;display:block}
+.acoes{flex-wrap:nowrap;gap:4px 8px}.acoes button,.acoes a{font-size:.9375rem}#hp,#prox{font-size:1rem!important;padding:.8rem 1rem!important}.acoes>*{white-space:nowrap}.acoes .lim{padding-inline:.2rem!important}.palco.pra{overflow:clip}.hist[data-c=noite] #mundo{clip-path:inset(0)!important}#cena[data-st$="1"] #carro{transform:translateX(-14px)}
+.lon{display:none}.cur{display:inline}.pra .topo{padding-top:12px;gap:2px}.pra .topo h2{font-size:1.375rem}#falta{font-size:.9375rem}
+.sit{grid-template-columns:repeat(4,auto)!important;margin-top:6px;border-radius:16px;padding:4px}.sit button{font-size:.875rem;padding-inline:.25rem}
+.cenario{display:flex;flex-direction:column;gap:0;align-items:stretch}.cenario .fala{display:contents}
+.cenario #cena{order:1;width:calc(100% + 40px);max-width:none;margin:8px -20px 0;height:auto;max-height:max(150px,calc(100svh - 452px));clip-path:inset(-40px 0 0 0)}
+.cenario .etapas{order:2;margin:12px 0 0}.pra .cenario .txt{order:3;min-height:9.6rem;padding-top:12px}.pra .man{font-size:1.75rem}.pra .fala p{font-size:1.0625rem;line-height:1.45;margin-top:6px}
+.cenario .acoes{order:4;position:sticky;bottom:0;z-index:3;background:var(--ceu);margin-inline:-20px;padding:10px 20px 14px}
+.maior .sit{grid-template-columns:1fr 1fr!important}.maior :is(#hp,#prox){font-size:16px!important}.maior .acoes .lim{font-size:15px}.maior .hist:has(#hb[hidden]) #mundo{display:none}}
+@media(max-width:600px) and (max-height:600px) and (orientation:portrait){.hist:has(#hb[hidden]) #mundo{display:none}}
+@media(min-width:601px) and (max-width:1060px) and (min-height:501px){.hist[data-c=dia] #mundo{margin-top:90px!important}}
+@media(max-width:350px){.hist .acoes{flex-wrap:wrap}#hp,#prox{font-size:.875rem!important;padding-inline:.75rem!important}.acoes .lim{font-size:.8125rem}.pra .man{font-size:1.5rem}.pra .fala p{font-size:1rem;line-height:1.4}.sit button{font-size:.8125rem;padding-inline:.1rem}}
+@media(max-height:500px) and (orientation:landscape) and (max-width:1060px){
+.demo{font-size:.8125rem;padding:4px 14px}.topo{padding-top:4px}
+.hist,.antes .hist{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);min-height:calc(100svh - 28px)}.nar{padding-top:6px}.nar .txt{min-height:0;padding-bottom:12px}.nar h1{font-size:1.625rem}.nar p{font-size:1rem;margin-top:6px}
+.hist #mundo,.antes .hist #mundo{height:calc(100svh - 28px);margin:0;align-self:end;clip-path:inset(-60px 0 0 0)}#hn dl{margin:8px 0;gap:4px}#hn dl div{grid-template-columns:5rem minmax(0,1fr)}#hn dt{font-size:1.5rem}#hn dd{font-size:.875rem}#hn small{font-size:.75rem}
+.acoes button,.acoes a{font-size:.9375rem}#hp,#prox{font-size:1rem;padding:.7rem 1rem}
+.pra .topo{padding-top:6px}.pra .topo h2{font-size:1.25rem}#falta{font-size:.875rem}.cenario{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.pra .fala{padding-top:4px!important}.pra .fala .txt{min-height:0}.pra .man{font-size:1.5rem}.pra .fala p{font-size:.9375rem;margin-top:6px}.etapas li{font-size:0!important;padding:0!important}#cena{max-height:calc(100svh - 130px);margin:0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -225,7 +251,7 @@ try{const g=JSON.parse(localStorage.getItem(KEY));if(g&&g.rede)s={...novo(),...g
 const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 const hora=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 const anota=t=>{s.log.unshift([hora(),t]);s.log=s.log.slice(0,7)};
-const SIT={casa:['No prédio','portaria'],lar:['Numa casa','portaria'],shop:['No shopping','mulher'],torn:['Com tornozeleira','mulher']};
+const CUR={casa:'Prédio',lar:'Casa',shop:'Shopping',torn:'Tornozeleira'},SIT={casa:['No prédio','portaria'],lar:['Numa casa','portaria'],shop:['No shopping','mulher'],torn:['Com tornozeleira','mulher']};
 const ORIG={portaria:'Visto na portaria do prédio',vizinha:'Visto na rua da casa dela',sos:'Ela pediu ajuda',torn:'Entrou na área proibida',coacao:'Senha de coação digitada'};
 // Quem vigia: a portaria no prédio, a vizinha numa casa. O aviso no celular dela nunca diz quem avisou.
 const lar=()=>s.sc==='lar',W=()=>lar()?'viz':'port',T=()=>lar()?'termoViz':'termo',SRC=()=>lar()?'vizinha':'portaria',N=()=>lar()?'vizinha':'portaria',NM=()=>lar()?'Vizinha':'Portaria';
@@ -267,7 +293,7 @@ central(){
   if(s.n>=2)h+=`<p class="sug">Ana teve ${s.n} alertas em 30 dias. Avaliar ${s.sc==='torn'?'comunicação de descumprimento ao juiz':'pedido de tornozeleira ao juiz'+(lar()?' e mais rondas na rua':'')}.</p>`;
   const C=[['Ana, caso 0148',s.n>=2?0:1,s.n+(s.n>1?' alertas':' alerta')],['Beatriz, caso 0093',1,'1 alerta'],['Célia, caso 0121',2,'Sem alertas'],['Dora, caso 0135',2,'Sem alertas']].sort((x,y)=>x[1]-y[1]);
   h+=`<div><b>Casos por prioridade</b>${C.map(c=>`<div class="caso"><i style="background:${['#ff6a5a','#ffcf70','#63c9bd'][c[1]]}"></i><span>${c[0]}<br><small>${['Prioridade alta','Atenção','Acompanhamento normal'][c[1]]}</small></span><small>${c[2]}</small></div>`).join('')}</div>`;
-  if(s.log.length)h+=`<div><b>Registro</b><ul class="log">${s.log.map(l=>`<li><b>${l[0]}</b> ${l[1]}</li>`).join('')}</ul></div>`;
+  if(s.log.length)h+=`<div><b>Registro</b><ul class="log">${s.log.map(l=>`<li><b>${l[0]}</b><span>${l[1]}</span></li>`).join('')}</ul></div>`;
   return h+'</div>';
 }};
 
@@ -290,7 +316,7 @@ function conta(){
 }
 function pinta(){
   const f=document.activeElement&&document.activeElement.id;
-  $('sit').innerHTML=Object.entries(SIT).map(([k,v])=>`<button id="c${k}" data-a="cena" data-v="${k}" aria-pressed="${s.sc===k}">${v[0]}</button>`).join('');
+  $('sit').innerHTML=Object.entries(SIT).map(([k,v])=>`<button id="c${k}" data-a="cena" data-v="${k}" aria-pressed="${s.sc===k}"><span class="lon">${v[0]}</span><span class="cur">${CUR[k]}</span></button>`).join('');
   const h=conta(),E=ETAPAS[s.sc];
   if($('man').textContent!==h.m)$('man').textContent=h.m;
   if($('exp').textContent!==h.x)$('exp').textContent=h.x;
@@ -376,11 +402,11 @@ const cenas=[...document.querySelectorAll('.ce')],mostra=()=>{
 };
 $('hp').addEventListener('click',()=>{if(i<H.length-1){i++;mostra();if($('hist').getBoundingClientRect().top<0)$('hist').scrollIntoView()}else abre()});
 // Tres momentos: antes (so a historia), meio (so a pratica) e, vistas as quatro situacoes, a pagina toda.
-const raiz=document.documentElement,NOMES={casa:'No prédio',lar:'Numa casa',shop:'No shopping',torn:'Com tornozeleira'},vistas=new Set();
+const raiz=document.documentElement,NOMES={casa:'No prédio',lar:'Numa casa',shop:'No shopping',torn:'Com tornozeleira'},CURTO={casa:'prédio',lar:'casa',shop:'shopping',torn:'tornozeleira'},cel=matchMedia('(max-width:600px)'),vistas=new Set();
 const passou=()=>{
   if(!raiz.classList.contains('meio'))return;
   vistas.add($('cena').dataset.sc);const f=Object.keys(NOMES).filter(k=>!vistas.has(k));
-  if(f.length){$('falta').textContent='Para liberar o resto da página, falta ver: '+f.map(k=>NOMES[k]).join(', ')+'.';return}
+  if(f.length){$('falta').textContent=(cel.matches?'Falta ver: ':'Para liberar o resto da página, falta ver: ')+f.map(k=>cel.matches?CURTO[k]:NOMES[k]).join(', ')+'.';return}
   const y=$('pratica').getBoundingClientRect().top;raiz.classList.remove('meio');scrollBy({top:$('pratica').getBoundingClientRect().top-y,behavior:'instant'});
   $('falta').innerHTML='Você já viu as quatro situações. Suba para rever a história ou <a href="#teste">teste de verdade com outros celulares</a>.';
 };
