@@ -115,6 +115,10 @@ h2{font-size:clamp(1.75rem,3vw,2.375rem);line-height:1.08;font-weight:800;letter
 .pin button{background:var(--gelo);font-size:1.3rem;min-height:58px;padding:4px}#kv,#kx{font-size:1rem}
 .pontos{font-size:2rem;letter-spacing:8px;text-align:center;height:44px}
 .foto{display:block;width:170px;height:170px;border-radius:26px;margin:auto;background:#d9c5d6}
+.ficha{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;align-items:end}.ficha svg,.trio svg{display:block;width:100%;height:auto;border-radius:16px;background:#e8d9e5}.ficha small{display:block;text-align:center;margin-top:4px}.sus .ficha{max-width:290px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.trio button{padding:0;border-radius:20px;box-shadow:0 0 0 3px #34103a33}.trio button:hover{box-shadow:0 0 0 4px var(--ink)}.trio svg{border-radius:20px}.nova .trio button{animation:salta .4s backwards}.nova .trio button:nth-child(2){animation-delay:.1s}.nova .trio button:nth-child(3){animation-delay:.2s}@keyframes salta{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.08)}}
+.espera{background:var(--luz)}.ativo.sus{background:var(--luz);color:var(--ink)}.ativo.sus button{background:var(--ink);color:#fff}.ativo.sus button+button{background:#fff;color:var(--ink)}.painel .sus small{color:var(--ink)}
+.bal{visibility:hidden;opacity:0;transition:opacity .3s;transform-origin:345px 280px}[data-x=conf] .b-conf,[data-x=duv] .b-duv{visibility:visible;opacity:1;animation:balao .5s cubic-bezier(.3,1.4,.5,1)}@keyframes balao{from{transform:scale(.2)}}.mira{animation:mira 3s ease-in-out infinite}@keyframes mira{0%,20%{transform:translateX(-30px)}35%,45%{transform:translateX(30px)}60%,100%{transform:none}}
 .termo{font-size:1rem;display:grid;gap:8px;padding-left:18px}
 label{display:flex;gap:10px;align-items:center;font-weight:700;min-height:48px}
 input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:var(--agua)}
@@ -248,7 +252,7 @@ button{transition:transform .15s,background-color .2s}button:active:not(.sos){tr
 <path class="sinal s-lar" d="M310 214C350 130 480 130 530 212"/><path class="sinal s-lar" d="M264 214C236 160 170 165 132 222"/>
 <path class="sinal s-lcoa" d="M530 212C440 70 230 90 132 222"/>
 <path class="sinal s-casa" d="M352 300C330 180 400 130 488 214"/><path class="sinal s-casa" d="M330 300C290 190 190 180 132 226"/>
-<path class="sinal s-bat" d="M330 300C290 190 190 180 132 226"/><path class="sinal s-bat2" d="M132 222C190 60 390 70 452 192"/>
+<g class="bal b-conf"><path d="M296 200h98a12 12 0 0 1 12 12v44a12 12 0 0 1-12 12h-34l-12 16-6-16h-46a12 12 0 0 1-12-12v-44a12 12 0 0 1 12-12z" fill="#fff" stroke="#e79fbe" stroke-width="2"/><g transform="translate(315 0)"><path d="M-12 252q0-14 12-14t12 14z" fill="#7d7480"/><ellipse cy="226" rx="9" ry="11" fill="#cf9775"/><path d="M-10 224q-3-14 10-15 13 1 10 15-4-6-10-6t-10 6z" fill="#a79fae"/></g><g transform="translate(345 0)"><path d="M-12 252q0-14 12-14t12 14z" fill="#7d7480"/><ellipse cy="226" rx="9" ry="11" fill="#cf9775"/><path d="M-10 224q-3-14 10-15 13 1 10 15-4-6-10-6t-10 6z" fill="#2b1f1a"/></g><g transform="translate(375 0)"><path d="M-12 252q0-14 12-14t12 14z" fill="#7d7480"/><ellipse cy="226" rx="9" ry="11" fill="#cf9775"/><circle cx="-6" cy="216" r="6" fill="#3a2418"/><circle cx="1" cy="213" r="6" fill="#3a2418"/><circle cx="7" cy="217" r="5.500" fill="#3a2418"/></g><rect class="mira" x="330" y="207" width="30" height="50" rx="8" fill="none" stroke="#c4246f" stroke-width="4"/></g><g class="bal b-duv"><path d="M296 200h98a12 12 0 0 1 12 12v44a12 12 0 0 1-12 12h-34l-12 16-6-16h-46a12 12 0 0 1-12-12v-44a12 12 0 0 1 12-12z" fill="#fff" stroke="#e79fbe" stroke-width="2"/><path d="M333 224q1-12 13-12t12 11q0 8-12 13v6" fill="none" stroke="#c4246f" stroke-width="7" stroke-linecap="round"/><circle cx="346" cy="255" r="4.500" fill="#c4246f"/></g><path class="sinal s-bat" d="M330 300C290 190 190 180 132 226"/><path class="sinal s-bat2" d="M132 222C190 60 390 70 452 192"/>
 <path class="sinal s-shop" d="M530 280C480 90 240 90 132 222"/>
 <path class="sinal s-torn" d="M262 296C270 170 400 120 488 214"/><path class="sinal s-torn" d="M240 296C220 220 180 200 132 226"/>
 <path class="sinal s-coa" d="M488 214C400 70 220 100 132 222"/>
@@ -269,6 +273,8 @@ button{transition:transform .15s,background-color .2s}button:active:not(.sos){tr
 <div><dt>Ele pega o celular dela</dt><dd>O aplicativo se disfarça de previsão do tempo.<button id="b1" data-a="esconde">Ver o disfarce</button></dd></div>
 <div><dt>Ele obriga Ana a abrir</dt><dd>Ela digita outra senha. Nada muda na tela, e a central recebe um alerta em silêncio.<button id="b2" data-a="forca">Simular a senha de coação</button></dd></div>
 <div><dt>Alguém da rede comenta o caso</dt><dd>Quem avisa nunca vê o motivo, cada acesso fica registrado e Ana retira a pessoa quando quiser.<button id="b3" data-a="tira">Retirar a portaria</button></dd></div>
+<div><dt>O porteiro esquece ou não liga</dt><dd>Todo turno, ele precisa reconhecer o rosto entre três. Se não conferir, a central vê, cobra o responsável e pode chamar outra pessoa para a rede.<button id="b5" data-a="verConf">Ver a conferência</button></dd></div>
+<div><dt>O porteiro fica na dúvida</dt><dd>Ele toca em “Acho que é ele” e a central ajuda a confirmar. Enquanto isso, vale a regra do prédio: visita só sobe com autorização do morador.<button id="b6" data-a="verDuv">Simular a dúvida</button></dd></div>
 <div><dt>A bateria dela acaba</dt><dd>O porteiro e a tornozeleira continuam avisando a central. A central também vê o último lugar do celular dela: se for em casa, chama alguém da rede; se for na rua, manda a viatura para lá.<button id="b4" data-a="verBat">Ver a situação sem bateria</button></dd></div>
 <div><dt>Ela está num lugar sem internet</dt><dd>O pedido fica guardado no celular e sai quando a internet volta. Se houver sinal de telefone, ela pode ligar para o 190. Sem sinal nenhum, só um aparelho separado ou alguém por perto resolve.</dd></div>
 <div><dt>A tornozeleira para de responder</dt><dd>A proposta é tratar isso como alerta: a central procura por ele e avisa Ana, em vez de esperar o sinal voltar.</dd></div>
@@ -278,7 +284,7 @@ button{transition:transform .15s,background-color .2s}button:active:not(.sos){tr
 <script>
 {
 const $=i=>document.getElementById(i),KEY='anavisa1';
-const novo=()=>({sc:'casa',tab:'portaria',termo:false,termoViz:false,aberto:true,rede:{port:1,viz:1,merc:1,esc:0},al:null,log:[],n:1,fim:false,maior:false});
+const novo=()=>({sc:'casa',tab:'portaria',termo:false,termoViz:false,aberto:true,rede:{port:1,viz:1,merc:1,esc:0},al:null,log:[],n:1,fim:false,maior:false,conf:'',duv:'',quem:''});
 let s=novo(),pin='',pinPara='',erro=false,cont=0,timer=null,marcado=false;
 try{const g=JSON.parse(localStorage.getItem(KEY));if(g&&g.rede)s={...novo(),...g}}catch(e){}
 const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
@@ -292,10 +298,21 @@ const lar=()=>s.sc==='lar',W=()=>lar()?'viz':'port',T=()=>lar()?'termoViz':'term
 const bat=()=>s.sc==='bat',chamou=()=>bat()&&s.al&&s.al.st>0;
 // No shopping, o celular apaga depois do pedido: a central fica com o último lugar.
 const apagou=()=>bat()||s.sc==='shop'&&s.al&&!s.al.coacao&&s.al.st>0;
+const CURTO = '<path d="M45 62c-4-34 16-42 32-40 20 0 32 14 28 40-6-14-10-20-30-20s-26 6-30 20z" fill="#2b1f1a"/>', BARBA = c => `<path d="M46 66c0 26 12 37 29 37s29-11 29-37c-5 12-10 15-15 14q-14-6-28 0c-5 1-10-2-15-14z" fill="${c}"/>`;
+const TEM = {
+  ele: CURTO, bone: CURTO + '<path d="M44 54c0-24 14-34 31-34s31 10 31 34z" fill="#8a7f92"/><path d="M40 53h72q9 5 3 10H44q-5-3-4-10z" fill="#6d6276"/>', barba: BARBA('#2b1f1a') + CURTO,
+  careca: BARBA('#4a3830') + '<path d="M46 66c-3-10-2-20 3-27 1 10 0 19-3 27zM104 66c3-10 2-20-3-27-1 10 0 19 3 27z" fill="#4a3830"/>',
+  grisalho: '<path d="M45 60c-6-30 12-40 32-40 22 0 32 14 28 40-4-10-8-16-12-20-14 6-34 4-42 2-3 6-5 12-6 18z" fill="#a79fae"/><g fill="none" stroke="#34103a" stroke-width="3.500"><circle cx="63" cy="65" r="10"/><circle cx="88" cy="65" r="10"/><path d="M73 64h5"/></g>',
+  cacheado: '<g fill="#3a2418"><circle cx="50" cy="44" r="13"/><circle cx="62" cy="31" r="14"/><circle cx="79" cy="27" r="14"/><circle cx="95" cy="35" r="13"/><circle cx="102" cy="49" r="11"/><circle cx="46" cy="57" r="9"/></g>',
+};
+const DIZ = { ele: 'cabelo curto e escuro', bone: 'de boné', barba: 'de barba', careca: 'careca, de barba', grisalho: 'cabelo grisalho e óculos', cacheado: 'cabelo cacheado' };
+const rosto = (k, camisa = '#8a7f92', diz = 'Desenho: homem, ') => `<svg viewBox="0 0 150 150" role="img" aria-label="${diz}${DIZ[k]}"><path d="M20 150c4-38 28-48 55-48s51 10 55 48z" fill="${camisa}"/><path d="M60 88h30v24q-15 12-30 0z" fill="#b98262"/><ellipse cx="75" cy="64" rx="29" ry="35" fill="#cf9775"/>${TEM[k]}</svg>`;
+const ficha = `<div class="ficha"><span>${rosto('ele', '#37506b')}</span><span>${rosto('bone', '#37506b')}<small>De boné</small></span><span>${rosto('barba', '#37506b')}<small>De barba</small></span></div>`;
+const TRIO=['cacheado','ele','grisalho'];
 const MAPA='<svg class="mapa" viewBox="0 0 300 110" aria-hidden="true"><path d="M0 0H300V110H0z" fill="#f7eef4"/><path d="M200 0H300V38H200z" fill="#bfe0d6"/><path d="M-5 84L305 58M60-5L96 115M214-5L190 115M-5 34L305 20" stroke="#e3c3d5" stroke-width="13"/><path d="M104 38h66v24h-66z" fill="#e79fbe"/><circle class="onda" cx="150" cy="62" r="9"/><g class="pino"><path d="M150 62C138 47 134 41 134 32a16 16 0 0 1 32 0c0 9-4 15-16 30z" fill="#c9200f"/><circle cx="150" cy="32" r="6" fill="#fff"/></g></svg>';
 const lugar=()=>lar()?'Casa dela, Rua das Piúvas, 48':s.sc==='casa'||bat()?'Casa dela, Residencial Ipê':s.sc==='shop'?'Shopping, piso 1':'Rua da casa dela';
 
-function alerta(src){
+function alerta(src){s.duv='';
   if(s.al)return;
   s.al={src,t:hora(),st:0,oculto:src==='coacao',segura:false,coacao:src==='coacao',saiu:false};
   s.n++;s.fim=false;anota('Alerta: '+ORIG[src].toLowerCase());if(bat())anota('O celular dela não respondeu');
@@ -323,24 +340,28 @@ portaria(){
   if(!bat()&&!s[T()])return `<div class="tela"><h3>Convite para a ${N()}</h3><p>${lar()?'Uma vizinha pediu que você avise se esta pessoa aparecer na rua.':'Uma moradora pediu que você avise se uma pessoa sem autorização aparecer no prédio.'}</p><b>Termo de sigilo</b><ul class="termo"><li>Não vou mostrar, copiar nem comentar estas informações.</li><li>Sei que cada acesso fica registrado e que posso responder se divulgar.</li><li>Vou apenas avisar. Nunca vou enfrentar a pessoa.</li></ul><label class="fim"><input type="checkbox" id="li" ${marcado?'checked':''}>Li e concordo</label><button id="ace" class="neutro cheio" data-a="aceita">Aceitar e continuar</button><p role="status">${erro==='termo'?'Marque "Li e concordo" para continuar.':''}</p></div>`;
   const a=s.al&&s.al.src===SRC()?s.al:null;
   if(a)return `<div class="tela"><h3>${a.saiu?'Saída registrada':'Aviso enviado'}</h3><p>${lar()?'Sua vizinha e a central já sabem. O aviso não diz que foi você.':'A moradora e a central já sabem.'}</p><p><b>Não enfrente a pessoa.</b> ${lar()?'Fique dentro de casa, com a porta trancada.':'Não abra o portão e fique em local seguro.'}</p><p>${['Aguardando a central.','Uma viatura está a caminho.','A viatura chegou.'][a.st]}</p>${a.saiu?'':'<button id="foi" class="neutro cheio fim" data-a="saiu">Ele foi embora</button>'}</div>`;
-  return `<div class="tela"><svg class="foto" viewBox="0 0 150 150" role="img" aria-label="Foto ilustrativa"><path d="M20 150c4-38 28-48 55-48s51 10 55 48z" fill="#37506b"/><path d="M60 88h30v24q-15 12-30 0z" fill="#b98262"/><ellipse cx="75" cy="64" rx="29" ry="35" fill="#cf9775"/><path d="M45 62c-4-34 16-42 32-40 20 0 32 14 28 40-6-14-10-20-30-20s-26 6-30 20z" fill="#2b1f1a"/></svg><h3 style="text-align:center">Marcos A.</h3><p style="text-align:center"><b>${lar()?'Avise se aparecer na rua':'Entrada não autorizada'}</b></p><button id="aqui" class="sos cheio fim" data-a="aqui">Ele está aqui</button><small>Só avise. Nunca enfrente. Este acesso foi registrado.</small></div>`;
+  if(s.duv==='aberta')return `<div class="tela espera"><h3>A central está conferindo</h3><p><b>${lar()?'Fique dentro de casa.':'Não deixe subir ainda. Neste prédio, visita só sobe com autorização do morador.'}</b></p><p>Se a central não responder em 1 minuto, a sua dúvida vira alerta.</p><button id="aqui" class="sos cheio fim" data-a="aqui">Tenho certeza, é ele</button><button id="eng" class="neutro cheio" data-a="duvNao">Vi melhor, não é ele</button></div>`;
+  if(s.sc==='casa'&&!s.conf)return `<div class="tela"><h3>${s.quem==='errou'?'Não é esse. Olhe de novo':'Qual destes não pode entrar?'}</h3><p>${s.quem?'Compare com a foto e tente outra vez.':'É a conferência do começo do turno. Toque no rosto.'}</p>${s.quem?ficha:''}<div class="trio">${TRIO.map((k,i)=>`<button id="tr${i}" data-a="escolhe" data-v="${k}">${rosto(k,'#8a7f92','Homem, ')}</button>`).join('')}</div>${s.quem?'':'<button id="vft" class="neutro cheio" data-a="verFoto">Ver a foto antes</button>'}<button id="aqui" class="sos cheio fim" data-a="aqui">Ele está aqui</button></div>`;
+  return `<div class="tela">${ficha}<h3 style="text-align:center">Marcos A.</h3><p style="text-align:center"><b>${lar()?'Avise se aparecer na rua':'Entrada não autorizada'}</b></p><button id="aqui" class="sos cheio fim" data-a="aqui">Ele está aqui</button>${bat()?'':'<button id="duv" class="neutro cheio" data-a="duvida">Acho que é ele</button>'}<small>Só avise. Nunca enfrente. ${s.conf&&s.sc==='casa'?`Foto conferida às ${s.conf}.`:'Este acesso foi registrado.'}</small></div>`;
 },
 central(){
   const a=s.al;let h='<div class="painel"><div aria-live="assertive">';
   if(a)h+=`<div class="ativo"><h3>${ORIG[a.src]}</h3><p>Ana (caso fictício 0148), alerta das ${a.t}<br>Local: ${lugar()}</p>${a.coacao?'<p class="coa">Coação: ela pode estar sendo obrigada a usar o celular. Não ligue para ela. Envie a viatura.</p>':''}${bat()?`<p class="coa">${a.falou?'A vizinha falou com ela.':a.st?'A vizinha foi chamada para bater na porta dela.':'O celular dela não respondeu. Envie a viatura e chame a vizinha.'}</p>`:''}${apagou()?`<div class="lug">${MAPA}<p><b>Último lugar do celular</b><br>${bat()?'Em casa, há 12 minutos, com 3% de bateria.':'Shopping, piso 1, há 1 minuto, com 2% de bateria.'}</p></div>`:''}${a.segura&&!a.coacao?'<p>Ela confirmou com a senha que está segura.</p>':''}${a.saiu?'<p>A '+N()+' informou que ele foi embora.</p>':''}<div class="ac">${a.st===0?'<button id="des" data-a="despacha">'+(bat()?'Enviar viatura e chamar a vizinha':'Enviar viatura')+'</button>':''}${a.st===1?'<button id="che" data-a="chegou">Viatura chegou</button>':''}${a.st===2||(a.segura&&!a.coacao)?'<button id="enc" data-a="encerra">Encerrar alerta</button>':''}</div></div>`;
+  else if(s.duv==='aberta')h+=`<div class="ativo sus"><h3>${NM()} acha que é ele</h3><p>Ana (caso fictício 0148)<br>Local: ${lugar()}</p><p><b>Reparou em: rosto parecido, carro prata.</b></p>${ficha}<p>Ligue para quem avisou e compare com a foto. Sem resposta em 1 minuto, vira alerta.</p><div class="ac"><button id="dsi" data-a="duvSim">É ele, abrir alerta</button><button id="dna" data-a="duvNao">Não é ele</button></div></div>`;
   else h+='<h3>Nenhum alerta agora</h3><p>Quando alguém avisar, o caso aparece aqui na hora.</p>';
   h+='</div>';
   if(s.n>=2)h+=`<p class="sug">Ana teve ${s.n} alertas em 30 dias. Avaliar ${bat()?'pedido de botão do pânico portátil ao juiz':s.sc==='torn'?'comunicação de descumprimento ao juiz':'pedido de tornozeleira ao juiz'+(lar()?' e mais rondas na rua':'')}.</p>`;
   const C=[['Ana, caso 0148',s.n>=2?0:1,s.n+(s.n>1?' alertas':' alerta')],['Beatriz, caso 0093',1,'1 alerta'],['Célia, caso 0121',2,'Sem alertas'],['Dora, caso 0135',2,'Sem alertas']].sort((x,y)=>x[1]-y[1]);
   h+=`<div><b>Casos por prioridade</b>${C.map(c=>`<div class="caso"><i style="background:${['#ff6a5a','#ffcf70','#63c9bd'][c[1]]}"></i><span>${c[0]}<br><small>${['Prioridade alta','Atenção','Acompanhamento normal'][c[1]]}</small></span><small>${c[2]}</small></div>`).join('')}</div>`;
+  if(s.sc==='casa'&&s.rede.port&&s.termo)h+=`<div><b>Quem vigia</b><div class="caso"><i style="background:${s.conf?'#63c9bd':'#ffcf70'}"></i><span>Portaria<br><small>${s.conf?`Conferiu a foto às ${s.conf}`:'Ainda não conferiu a foto neste turno'}</small></span>${s.conf&&!s.al&&!s.duv?'<button id="pdc" class="lim" data-a="pedeConf">Pedir conferência</button>':''}</div></div>`;
   if(s.log.length)h+=`<div><b>Registro</b><ul class="log">${s.log.map(l=>`<li><b>${l[0]}</b><span>${l[1]}</span></li>`).join('')}</ul></div>`;
   return h+'</div>';
 }};
 
 const ver=()=>setTimeout(()=>$('telas').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}),30);
-const ETAPAS={casa:['Sigilo','Aviso','Resposta','Chegada','Prioridade'],lar:['Sigilo','Aviso','Resposta','Chegada','Prioridade'],shop:['Pedido','Resposta','Chegada','Prioridade'],torn:['Aproximação','Resposta','Chegada','Prioridade'],bat:['Aviso','Silêncio','Ajuda','Chegada','Reforço']};
+const ETAPAS={casa:['Sigilo','Conferência','Aviso','Resposta','Chegada','Prioridade'],lar:['Sigilo','Aviso','Resposta','Chegada','Prioridade'],shop:['Pedido','Resposta','Chegada','Prioridade'],torn:['Aproximação','Resposta','Chegada','Prioridade'],bat:['Aviso','Silêncio','Ajuda','Chegada','Reforço']};
 function conta(){
-  const a=s.al,l=lar(),c=s.sc==='casa'||l,d=c?1:0;
+  const a=s.al,l=lar(),c=s.sc==='casa'||l,d=l?1:c?2:0;
   if(a&&a.coacao)return{e:d,m:'Obrigaram Ana a abrir o aplicativo',x:'Ela digitou a senha de coação. O celular continua parecendo previsão do tempo, e só a central sabe do pedido de socorro.',b:a.st===0?['Enviar viatura','viatura']:a.st===1?['A viatura chega','chega']:['Encerrar o alerta','fecha']};
   if(bat())return a?[
     {e:1,m:'O celular da Ana não responde',x:'O aviso chegou à central, mas não a ela. O último lugar mostra que Ana está em casa, e a central age sem esperar.',b:['Enviar ajuda','viatura']},
@@ -356,8 +377,10 @@ function conta(){
   if(c&&!s.rede[W()])return{e:0,m:`Ana retirou a ${N()} da rede`,x:`A foto e o nome somem do celular da ${N()} na mesma hora. Quem decide é sempre ela.`,b:['Convidar de novo','termoJa']};
   if(l&&!s.termoViz)return{e:0,m:'Primeiro, a vizinha promete sigilo',x:'Casa não tem portaria. Ana convida alguém da rua, que aceita um termo antes de ver a foto.',b:['Aceitar o termo','termoJa']};
   if(c&&!s[T()])return{e:0,m:'Primeiro, a portaria promete sigilo',x:'Ana escolheu quem pode ajudar. Antes de ver a foto, o porteiro aceita um termo e não fica sabendo o motivo.',b:['Aceitar o termo','termoJa']};
+  if(!l&&c&&!s.conf)return{e:1,m:s.quem==='errou'?'Errou, então olha de novo':'Todo turno, ele confere o rosto',x:'O porteiro acha, entre três rostos, quem não pode entrar. Se ele não conferir, a central fica sabendo.',b:['Reconhecer o rosto','confere']};
+  if(c&&s.duv)return{e:d,m:s.duv==='nao'?'Não era ele, e tudo bem':`A ${N()} ficou na dúvida`,x:s.duv==='nao'?'Perguntar não tem problema: Ana não leva susto e o caso não conta como alerta.':'A central compara com a foto. Se não responder em um minuto, a dúvida vira alerta sozinha.',b:s.duv==='nao'?['Avisar que ele está aqui','avisa']:['A central confirma','duvSim']};
   if(l)return{e:1,m:'Ele aparece na rua',x:'A vizinha reconhece a pessoa da foto. Não precisa sair de casa nem falar com ele: basta um toque.',b:['Avisar que ele está aqui','avisa']};
-  if(c)return{e:1,m:'Ele aparece no prédio',x:'O porteiro reconhece a pessoa da foto. Não precisa discutir nem enfrentar: basta um toque.',b:['Avisar que ele está aqui','avisa']};
+  if(c)return{e:2,m:'Ele aparece no prédio',x:'O porteiro reconhece a pessoa da foto e avisa com um toque. Na dúvida, pergunta à central.',b:['Avisar que ele está aqui','avisa']};
   if(s.sc==='shop')return{e:0,m:'Ana vê o agressor no shopping',x:'Ali ninguém sabe quem ele é, e sem tornozeleira não há como rastreá-lo. Por isso ela tem o botão de pânico.',b:['Pedir ajuda','sosAgora']};
   return{e:0,m:'A tornozeleira marca o limite',x:'O juiz definiu uma área proibida em volta da casa. Se ele passar da linha, o sistema percebe.',b:['Ele cruza a linha','aproxima']};
 }
@@ -373,7 +396,7 @@ function pinta(){
   $('prox').textContent=h.b[0];$('prox').dataset.a=h.b[1];
   $('etapas').innerHTML=E.map((n,i)=>`<li class="${i<h.e?'foi':i===h.e?'agora':''}"${i===h.e?' aria-current="step"':''}>${n}</li>`).join('');
   $('cena').dataset.sc=s.sc;
-  $('cena').dataset.st=s.al?(s.al.coacao?'c':'a')+s.al.st:s.fim?'fim':(s.sc==='casa'||lar())&&!s[T()]?'longe':'perto';
+  $('cena').dataset.st=s.al?(s.al.coacao?'c':'a')+s.al.st:s.fim?'fim':(s.sc==='casa'||lar())&&!s[T()]||s.sc==='casa'&&!s.conf?'longe':'perto';$('cena').dataset.x=s.al||s.fim?'':s.duv==='aberta'?'duv':s.sc==='casa'&&s.termo&&s.rede.port&&!s.conf?'conf':'';
   if(cenaA!==$('cena').dataset.sc+$('cena').dataset.st){cenaA=$('cena').dataset.sc+$('cena').dataset.st;$('cena').classList.add('anda');clearTimeout($('cena')._t);$('cena')._t=setTimeout(()=>$('cena').classList.remove('anda'),1350)}
   document.documentElement.classList.toggle('maior',s.maior);$('mai').setAttribute('aria-pressed',s.maior);
   $('nv').textContent='Celular da '+(chamou()?'vizinha':N());$('b3').textContent='Retirar a '+N();
@@ -392,14 +415,14 @@ const conferePin=()=>{
   else if(s.al){s.al.segura=true;anota('Ela confirmou que está segura')}
 };
 const A={
-  cena(v){const n=novo();parar();marcado=false;pinPara='';pin='';s={...n,sc:v,tab:SIT[v][1],termo:s.termo,termoViz:s.termoViz,rede:s.rede,maior:s.maior}},
+  cena(v){const n=novo();parar();marcado=false;pinPara='';pin='';s={...n,sc:v,tab:SIT[v][1],termo:s.termo,termoViz:s.termoViz,conf:s.conf,rede:s.rede,maior:s.maior}},
   reinicia(){const c=s.sc;parar();pinPara='';pin='';marcado=false;s={...novo(),sc:c,tab:SIT[c][1],maior:s.maior}},
   tab(v){s.tab=v},
   aproxima(){alerta('torn');s.tab='mulher'},
   aceita(){if(!marcado){erro='termo';return}erro=false;s[T()]=true;anota(NM()+' aceitou o termo de sigilo')},
   aqui(){alerta(SRC())},
   saiu(){s.al.saiu=true;anota(NM()+': ele foi embora')},
-  rede(v){s.rede[v]=s.rede[v]?0:1;if(!s.rede[v]){if(v==='port')s.termo=false;if(v==='viz')s.termoViz=false;marcado=false}},
+  rede(v){s.rede[v]=s.rede[v]?0:1;if(!s.rede[v]){if(v==='port'){s.termo=false;s.conf='';s.duv=''}if(v==='viz')s.termoViz=false;marcado=false}},
   sos(){cont=5;timer=setInterval(()=>{cont--;if(cont<=0){parar();alerta('sos');salvar()}pinta()},1000)},
   sosJa(){parar();alerta('sos')},
   sosCancela(){parar()},
@@ -412,6 +435,15 @@ const A={
   maior(){s.maior=!s.maior},
   termoJa(){s.rede[W()]=1;marcado=true;A.aceita()},
   sosAgora(){pinPara='';parar();s.aberto=true;alerta('sos');s.tab='mulher'},
+  confere(){s.conf=hora();s.quem='';anota('Portaria conferiu a foto e acertou')},
+  escolhe(v){if(v==='ele')A.confere();else{s.quem='errou';anota('Portaria errou o rosto e olhou de novo')}},
+  verFoto(){s.quem='foto'},
+  pedeConf(){s.conf='';s.quem='';s.tab='portaria';anota('Central pediu uma conferência da foto')},
+  duvida(){s.duv='aberta';s.tab='central';anota(NM()+' acha que é ele e perguntou')},
+  duvSim(){alerta(SRC());s.tab='mulher'},
+  duvNao(){s.duv='nao';anota('Suspeita encerrada: não era ele')},
+  verConf(){A.cena('casa');s.rede.port=1;s.termo=true;s.conf='';s.tab='portaria';ver()},
+  verDuv(){A.cena('casa');s.rede.port=1;s.termo=true;s.conf=s.conf||hora();A.duvida();ver()},
   avisa(){alerta(SRC());s.tab=bat()?'central':'mulher'},
   viatura(){A.despacha();s.tab=bat()?'portaria':'central'},
   chega(){if(bat()&&!s.al.falou)A.falei();A.chegou();s.tab='central'},
